@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Baby 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --rose: #e8a4b8;
+      --deep-rose: #c97b8e;
+      --blush: #f9e4ec;
+      --cream: #fdf6f0;
+      --gold: #d4a574;
+      --charcoal: #3a2e2e;
+      --soft-ink: #4a3838;
+      --white-glass: rgba(255, 255, 255, 0.78);
+      --border-soft: rgba(232, 164, 184, 0.28);
+      --shadow-soft: rgba(201, 123, 142, 0.16);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.55), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(212,165,116,0.18), transparent 30%),
+        linear-gradient(135deg, #fdf6f0 0%, #f9e4ec 52%, #fce8d4 100%);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      line-height: 1.8;
+    }
+
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0;
+      animation: floatUp 12s linear infinite;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.08));
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.72; }
+      90% { opacity: 0.72; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: rgba(255,255,255,0.55);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(255,255,255,0.7);
+      animation: twinkle 4s ease-in-out infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.9; transform: scale(1.35); }
+    }
+
+    .section-wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 72px 20px 88px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.9rem;
+      color: var(--deep-rose);
+      margin-bottom: 12px;
+      animation: fadeInDown 1.4s ease;
+      text-shadow: 0 8px 24px rgba(201,123,142,0.08);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      color: var(--charcoal);
+      font-weight: 700;
+      margin-bottom: 14px;
+      animation: fadeInUp 1.4s ease;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 .name {
+      background: linear-gradient(135deg, var(--deep-rose), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-style: italic;
+    }
+
+    .hero .age {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(5rem, 15vw, 10rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--rose), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin: 18px 0 24px;
+      animation: scaleIn 1.8s ease;
+      text-shadow: 0 8px 30px rgba(201,123,142,0.08);
+    }
+
+    .hero p.subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--soft-ink);
+      max-width: 700px;
+      opacity: 0.95;
+      animation: fadeIn 2.2s ease;
+      padding: 0 10px;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 28px;
+      font-size: 1.5rem;
+      color: var(--deep-rose);
+      animation: bounce 2s infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-26px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(26px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.72); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .verse {
+      padding: 24px 20px 36px;
+      text-align: center;
+    }
+
+    .verse-card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(255,255,255,0.68), rgba(249,228,236,0.64));
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 54px 40px 46px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 46px var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .verse-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.16), transparent);
+      transform: translateX(-100%);
+      animation: sheen 7s ease-in-out infinite;
+    }
+
+    @keyframes sheen {
+      0% { transform: translateX(-100%); }
+      40% { transform: translateX(100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .verse-card .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--deep-rose);
+      line-height: 0.5;
+      opacity: 0.35;
+    }
+
+    .verse-card blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin: 20px 0;
+      line-height: 1.55;
+      position: relative;
+      z-index: 1;
+    }
+
+    .verse-card blockquote .accent {
+      color: var(--deep-rose);
+      font-weight: 600;
+    }
+
+    .verse-card .caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.45rem;
+      color: var(--deep-rose);
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-section {
+      padding: 52px 20px 68px;
+    }
+
+    .letter-card {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--white-glass);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 78px 58px 64px;
+      box-shadow: 0 22px 64px rgba(201, 123, 142, 0.16);
+      border: 1px solid var(--border-soft);
+      position: relative;
+    }
+
+    .letter-card::before {
+      content: '💌';
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 3rem;
+      background: var(--cream);
+      padding: 2px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(201,123,142,0.12);
+    }
+
+    .letter-card h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.9rem;
+      color: var(--deep-rose);
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .letter-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      margin-bottom: 22px;
+      color: var(--soft-ink);
+      line-height: 1.86;
+    }
+
+    .letter-card .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--deep-rose);
+      text-align: right;
+      margin-top: 34px;
+    }
+
+    .highlight {
+      color: var(--deep-rose);
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    .qualities {
+      padding: 12px 20px 76px;
+    }
+
+    .qualities h2 {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      font-size: 2.6rem;
+      color: var(--charcoal);
+      margin-bottom: 48px;
+    }
+
+    .qualities h2 span {
+      font-style: italic;
+      color: var(--deep-rose);
+    }
+
+    .grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 24px;
+    }
+
+    .quality-card {
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 18px;
+      padding: 34px 24px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      border: 1px solid rgba(232, 164, 184, 0.22);
+      box-shadow: 0 10px 24px rgba(201,123,142,0.08);
+    }
+
+    .quality-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(201, 123, 142, 0.18);
+      border-color: rgba(201,123,142,0.36);
+    }
+
+    .quality-card .icon {
+      font-size: 2.45rem;
+      margin-bottom: 14px;
+    }
+
+    .quality-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--deep-rose);
+      margin-bottom: 10px;
+      font-size: 1.28rem;
+    }
+
+    .quality-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      color: var(--soft-ink);
+      line-height: 1.6;
+    }
+
+    .wishes {
+      padding: 8px 20px 90px;
+      text-align: center;
+    }
+
+    .wishes-content {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .toast {
+      display: inline-block;
+      font-size: 3rem;
+      animation: cheers 2s ease infinite;
+      margin-bottom: 8px;
+    }
+
+    @keyframes cheers {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .wishes h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      color: var(--deep-rose);
+      margin-bottom: 18px;
+    }
+
+    .wishes p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.34rem;
+      color: var(--soft-ink);
+      line-height: 1.75;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 42px;
+      color: var(--deep-rose);
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.35rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+      .hero p.subtitle {
+        font-size: 1.28rem;
+      }
+
+      .verse-card {
+        padding: 44px 26px 38px;
+      }
+
+      .verse-card blockquote {
+        font-size: 1.46rem;
+      }
+
+      .letter-card {
+        padding: 64px 28px 48px;
+      }
+
+      .letter-card h2 {
+        font-size: 2.35rem;
+      }
+
+      .letter-card p {
+        font-size: 1.18rem;
+      }
+
+      .qualities h2,
+      .wishes h2 {
+        font-size: 2.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-container" id="hearts"></div>
+
+  <div class="sparkle" style="top: 12%; left: 8%; animation-delay: 0s;"></div>
+  <div class="sparkle" style="top: 22%; left: 88%; animation-delay: 1s;"></div>
+  <div class="sparkle" style="top: 54%; left: 6%; animation-delay: 2s;"></div>
+  <div class="sparkle" style="top: 70%; left: 91%; animation-delay: 1.6s;"></div>
+  <div class="sparkle" style="top: 84%; left: 20%; animation-delay: 2.8s;"></div>
+
+  <section class="hero section-wrap">
+    <p class="hero-tag">for my favorite person...</p>
+    <h1>Happy Birthday, <span class="name">Baby</span></h1>
+    <div class="age">27</div>
+    <p class="subtitle">A whole day, a whole page, and a whole lot of love. All for you.</p>
+    <div class="scroll-indicator">↓</div>
+  </section>
+
+  <section class="verse section-wrap">
+    <div class="verse-card">
+      <div class="quote-mark">"</div>
+      <blockquote>
+        <span class="accent">"You can burden me"</span> is the same love language I offer to you.
+        <br><br>
+        Meaning, you don't have to carry things alone anymore. Whatever it is, bring it to me. That's how I love you.
+      </blockquote>
+      <p class="caption">a promise, on your birthday 💖</p>
+    </div>
+  </section>
+
+  <section class="letter-section section-wrap">
+    <div class="letter-card">
+      <h2>To My Baby</h2>
+
+      <p>Happy birthday, baby.</p>
+
+      <p>Today is about you, and I just want to take a second to really say what’s been sitting on my heart. I met you in <span class="highlight">2021</span>, and somehow since then, life has not been the same. In the best way, too. It’s been a ride, a real one. Not the kind you describe in one sentence and move on from. The kind that changes you while you’re in it. The kind that teaches you, stretches you, softens you, and leaves you more grateful than you know how to explain.</p>
+
+      <p>Since meeting you, I’ve experienced you in so many forms. As a <span class="highlight">friend</span>, as a <span class="highlight">partner</span>, as someone I can lean on, someone I can laugh with, someone I can trust with the parts of me that don’t always know how to be seen. And that means something to me. A lot, actually. Because real connection is rare. Real consistency is rare. Real care is rare. But somehow, with you, those things have always felt natural.</p>
+
+      <p>Your <span class="highlight">friendship</span> has been one of the most grounding things in my life. There’s something about the way you show up that makes things feel less heavy. You have this way of bringing comfort without forcing it, and bringing peace without even trying. You’ve been there in ways big and small, and I notice all of it. I always will.</p>
+
+      <p>And our <span class="highlight">partnership</span>, that’s something I hold close. Because it’s not just about love in the obvious sense. It’s in the patience. The choosing. The effort. The way we’ve moved through time, through change, through life being life. It hasn’t just been sweet, it’s been real. And real means more to me than perfect ever could.</p>
+
+      <p>Thank you for your <span class="highlight">assistance</span>, for all the ways you help carry things, sometimes before I even ask. Thank you for your <span class="highlight">guidance</span>, because you have this quiet way of helping me see clearer. You don’t always need a big speech to make things make sense. Sometimes it’s just a few words from you, and everything settles a little. That’s a gift.</p>
+
+      <p>And thank you for your <span class="highlight">love</span>. Your loving. The way you care, the way you stay, the way you make room. It means more than I say sometimes, but I feel it all the time. I feel it in the little things, in the way you speak, in the way you think, in the way you hold space. It’s one of the reasons being close to you feels like such a blessing.</p>
+
+      <p>There’s also the simple truth that you are <span class="highlight">so pretty</span>. Really, truly. Not just in a surface way, though even that would be enough to stop me in my tracks. I mean pretty in the full sense. Pretty in your face, your smile, your eyes, your energy. Pretty in the way you carry yourself. Pretty in the way your presence changes a room. Pretty in the way you are soft and strong at the same time. It’s the kind of beauty that stays with people.</p>
+
+      <p>And if I’m being honest, one of the things I love most is that being with you has been a journey. Since <span class="highlight">2021</span>, it’s been laughter, learning, closeness, growth, hard moments, beautiful moments, and all the in-between things that make something real. It has not been flat. It has not been forgettable. It has been a ride. A meaningful one. One I would choose again.</p>
+
+      <p>I also want you to really hear this part. <span class="highlight">"You can burden me"</span> is the same love language I offer to you. I mean that fully. Bring me the heavy things. Bring me the thoughts that sit too long in your head. Bring me the bad days, the doubts, the fears, the parts that feel messy. You do not have to package yourself neatly to be loved by me. You do not have to carry everything alone. If it matters to you, it matters to me. That is what I mean when I say I’m here.</p>
+
+      <p>And now you’re <span class="highlight">27</span>. Honestly, I feel like this is going to be your best year yet. Not just because it sounds good to say, but because I believe it. There is still so much ahead of you. So much more greatness with your name on it. So many more places for you to go, things for you to do, heights for you to reach. And I know you. I know the way you move. I know the strength in you, the vision in you, the quiet determination in you. You will keep climbing heights that look impossible to other people, and you will do it the way you always do, with grace, with fire, and with something in you that refuses to settle.</p>
+
+      <p>I hope this year gives back to you in the same way you give to people. I hope it brings you peace where you need peace, joy where you need joy, and clarity where you need clarity. I hope you are loved well, celebrated properly, and reminded often of just how special you are. I hope you keep becoming everything you’re meant to be, and I hope you never doubt for too long how deeply you are appreciated.</p>
+
+      <p>Meeting you in <span class="highlight">2021</span> turned into one of the most meaningful parts of my life. That alone says a lot. So today, on your birthday, I just want to say thank you. For being you. For being here. For everything you’ve been to me already, and everything you still are.</p>
+
+      <p>Happy birthday, baby. I’m really glad it’s you.</p>
+
+      <p class="signature">Yours, always 💖</p>
+    </div>
+  </section>
+
+  <section class="qualities section-wrap">
+    <h2>The Things I Love <span>About You</span></h2>
+    <div class="grid">
+      <div class="quality-card">
+        <div class="icon">🤍</div>
+        <h3>Friendship</h3>
+        <p>Real, easy, and the best kind of company.</p>
+      </div>
+      <div class="quality-card">
+        <div class="icon">💞</div>
+        <h3>Partnership</h3>
+        <p>You meet me where I am, every single time.</p>
+      </div>
+      <div class="quality-card">
+        <div class="icon">✨</div>
+        <h3>Guidance</h3>
+        <p>You help me see things I couldn't see on my own.</p>
+      </div>
+      <div class="quality-card">
+        <div class="icon">🌹</div>
+        <h3>Beauty</h3>
+        <p>Pretty face, prettier heart. Both of them mine.</p>
+      </div>
+      <div class="quality-card">
+        <div class="icon">🏔️</div>
+        <h3>Ambition</h3>
+        <p>You go after things most people only talk about.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wishes section-wrap">
+    <div class="wishes-content">
+      <div class="toast">🥂</div>
+      <h2>Cheers to 27, Baby</h2>
+      <p>Here’s to a year that is good to you. To wins, to rest, to peace, and to everything you’ve been quietly hoping for. And remember, you don’t have to carry it alone. I’ve got you.</p>
+    </div>
+  </section>
+
+  <footer>
+    Made with love, for you 💖
+  </footer>
+
+  <script>
+    const heartsContainer = document.getElementById('hearts');
+    const heartEmojis = ['💖', '💕', '💗', '🌸', '✨', '🌹'];
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      heart.style.animationDuration = (Math.random() * 8 + 8) + 's';
+      heart.style.animationDelay = Math.random() * 2 + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 14000);
+    }
+
+    setInterval(createHeart, 800);
+    for (let i = 0; i < 8; i++) {
+      setTimeout(createHeart, i * 300);
+    }
+  </script>
+</body>
+</html>
